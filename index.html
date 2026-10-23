@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NST Sidekick: Small fixes. Better student workflows.</title>
+<meta name="description" content="NST Sidekick is an independent, student-built Chrome extension. Today it adds editor text-size controls and a draggable floating toolbar to Newton Playground.">
+<meta name="theme-color" content="#0d1015">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NST Sidekick: Small fixes. Better student workflows.">
+<meta property="og:description" content="A student-built Chrome extension that makes everyday student workflows a little easier, starting with Newton Playground.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="32" height="32">NST Sidekick</a>
+  <button id="navToggle" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#demo">Demo</a><a href="#features">Features</a><a href="#install">Install</a><a href="#support">Support</a>
+    <a class="btn small" data-download="nav" href="downloads/NST-Sidekick.zip"><span class="label">Download</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <img class="mark" src="assets/logo.png" alt="NST Sidekick logo" width="96" height="96">
+  <h1>Small fixes. Better student workflows.</h1>
+  <p class="lead">A lightweight Chrome extension built to make everyday student workflows a little easier, starting with useful tools for Newton students.</p>
+  <div class="cta">
+    <a class="btn" data-download="primary" href="downloads/NST-Sidekick.zip"><span class="label">Download NST Sidekick</span></a>
+    <a class="btn ghost" href="#demo">See how it works</a>
+  </div>
+  <p class="fine">Free Chrome extension. <span class="zip-only">Installs manually from a ZIP in about a minute. <a href="#install">See how</a>.</span></p>
+</section>
+
+<section id="demo" class="sec" aria-labelledby="demo-h">
+  <div class="head"><h2 id="demo-h">Resize editor text without zooming the page</h2>
+  <p>This is the whole extension: a small popup, plus an optional floating toolbar on the Playground. Try both below.</p></div>
+  <div class="demo">
+  <div class="pop" role="group" aria-label="NST Sidekick popup (interactive recreation)">
+    <div class="pop-top"><img src="assets/logo.png" alt="" width="42" height="42"><div><h3>NST <span>Sidekick</span></h3><p>Small fixes. Better student workflows.</p></div></div>
+    <div class="pop-body">
+      <p class="eyebrow">YOUR STUDENT TOOLKIT</p>
+      <div class="site"><span class="ico" aria-hidden="true">&lt;/&gt;</span><div><strong>Newton Playground</strong><small>Coding editor detected on this page.</small></div><a class="pill" href="https://my.newtonschool.co/playgrounds" target="_blank" rel="noopener">Open Playground</a></div>
+      <div class="tool">
+        <div class="thead"><span class="ico" aria-hidden="true">Aa</span><div><strong>Editor text size</strong><small>Increase or decrease code text size without zooming the entire page.</small></div></div>
+        <div class="ctl">
+          <button class="pb" id="pMinus" aria-label="Decrease font size">−</button>
+          <output id="pSize" aria-live="polite">14 px</output>
+          <button class="pb primary" id="pPlus" aria-label="Increase font size">+</button>
+          <button class="pb reset" id="pReset">↻ Reset</button>
+          <button class="pb tgl" id="pToggle" aria-pressed="true" aria-label="Toggle floating editor controls" title="Toggle floating editor controls"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7 9h4M13 9h4M9 7v4M7 15h4M13 15h4"/></svg></button>
+        </div>
+        <div class="help"><span>Your preference is saved automatically.</span><b>Floating controls</b></div>
+        <p class="notice" id="pNote" role="status" aria-live="polite" hidden></p>
+      </div>
+      <a class="navcard" href="#support"><span class="ico round idea" aria-hidden="true">♧</span><span><strong>Have another idea?</strong><small>Tell us what's frustrating you.</small></span><i aria-hidden="true">›</i></a>
+      <a class="navcard" href="#support"><span class="ico round" aria-hidden="true">?</span><span><strong>Feedback &amp; Support</strong><small>Ask a question, report an issue, or suggest a tool.</small></span><i aria-hidden="true">›</i></a>
+    </div>
+  </div>
+  <div class="win">
+    <div class="winbar"><i></i><i></i><i></i><span>Sample Playground editor</span></div>
+    <div class="stage" id="stage">
+<pre id="code" tabindex="0" aria-label="Sample code"><code>// Egypt, 2026 🇪🇬
+
+explore();
+learn();
+build("NST Sidekick");
+keep_growing();
+
+// somewhere new, still becoming.</code></pre>
+      <div class="bar" id="bar" role="toolbar" aria-label="Editor text size (demo)">
+        <button id="minus" aria-label="Decrease editor text size">−</button>
+        <button id="plus" aria-label="Increase editor text size">+</button>
+        <button id="reset" aria-label="Reset editor text size to 14 pixels">↻</button>
+      </div>
+    </div>
+    <p class="readout">Text size <output id="size" aria-live="polite">14 px</output><span>Range 12–36 px in 1 px steps. Reset returns to 14 px.</span></p>
+  </div>
+</div>
+<p class="note">An interactive recreation of the extension popup and the floating toolbar, running on sample code. It is not the live extension. Use the popup's minus, plus, and reset buttons, switch the floating controls on or off, and drag the toolbar around the editor.</p>
+</section>
+
+<section id="features" class="sec" aria-labelledby="f-h">
+  <div class="head"><h2 id="f-h">What it does today</h2><p>Everything here works in the extension now.</p></div>
+  <div class="grid">
+    <article><h3>Editor text size</h3><p>Make the code editor's text bigger or smaller without zooming the whole page. Sizes run from 12 to 36 px.</p></article>
+    <article><h3>Floating editor toolbar</h3><p>Compact minus, plus, and reset controls sit right on the Playground. Turn the toolbar on or off from the extension popup, and drag it where you like.</p></article>
+    <article><h3>Saved preferences</h3><p>Your text size and toolbar position are remembered in Chrome's extension storage on your device. They are not sent anywhere.</p></article>
+    <article><h3>Feedback and support</h3><p>Report a bug, ask a question, or suggest a tool from the extension popup or the form below. Feedback you send goes to the project's feedback form.</p></article>
+  </div>
+  <p class="note">NST Sidekick works on Newton Playground coding pages at my.newtonschool.co. It looks for the main code editor and leaves the controls disabled if it can't identify one, rather than guessing. It is an early project, so if the editor looks off, <a href="#support">let us know</a>. More tools may come over time, but nothing beyond the list above exists yet.</p>
+</section>
+
+<section id="install" class="sec" aria-labelledby="i-h">
+  <div class="head"><h2 id="i-h">Install in Chrome</h2>
+  <p class="zip-only">NST Sidekick isn't on the Chrome Web Store yet, so you install it manually. It takes about a minute.</p>
+  <p class="store-only">Install NST Sidekick from its Chrome Web Store listing.</p></div>
+  <div class="store-only"><a class="btn" data-download="store" href="#"><span class="label">Open Chrome Web Store listing</span></a></div>
+  <div class="zip-only steps-wrap">
+  <ol class="steps">
+    <li><h3>Download the ZIP</h3><p>Save <code>NST-Sidekick.zip</code> to your computer.</p><a class="btn small" data-download="step" href="downloads/NST-Sidekick.zip"><span class="label">Download ZIP</span></a></li>
+    <li><h3>Extract it to a folder</h3><p>Keep the folder somewhere permanent. Chrome loads the extension from it, so don't move or delete it later.</p></li>
+    <li><h3>Open the extensions page</h3><p>Type <code>chrome://extensions</code> in a new tab's address bar. Websites can't open it for you.</p></li>
+    <li><h3>Turn on Developer mode</h3><p>Use the switch at the top right of the page.</p></li>
+    <li><h3>Click “Load unpacked”</h3><p>Choose the folder that directly contains <code>manifest.json</code>, not the ZIP file.</p></li>
+    <li><h3>Open Newton Playground</h3><p>Go to a coding page on my.newtonschool.co and refresh it if it was already open. Click the NST Sidekick icon to use the controls.</p></li>
+  </ol>
+  <figure class="tree" aria-label="Extracted folder contents"><figcaption>Select this folder</figcaption>
+<pre>NST SIDEKICK/   ← has manifest.json
+├─ manifest.json
+├─ background.js
+├─ popup/
+├─ features/playground/
+└─ icons/</pre></figure>
+  </div>
+</section>
+
+<section id="support" class="sec" aria-labelledby="s-h">
+  <div class="head"><h2 id="s-h">Report a problem or suggest a tool</h2>
+  <p>Tell us what's frustrating you. Bugs, questions, and ideas for new student tools are all welcome.</p></div>
+  <div class="sup">
+    <form id="feedback" novalidate>
+      <label>Type<select name="category"><option value="Bug report">Bug</option><option value="Question">Question</option><option value="Feature request">Suggestion</option><option value="General feedback">Feedback</option></select></label>
+      <label>Message<textarea name="message" rows="4" maxlength="4000" required placeholder="What did you notice?"></textarea></label>
+      <label>Email <small>(optional, only if you want a reply)</small><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p id="fbStatus" class="status" role="status" aria-live="polite" hidden></p>
+      <button class="btn" type="submit">Send feedback</button>
+      <p class="fine">Your message and optional email are sent to the project's feedback form, which is run on Google Apps Script. Don't include passwords or private information.</p>
+    </form>
+    <aside><h3>Prefer the extension?</h3><p>The popup has a <strong>Feedback &amp; Support</strong> button and a <strong>Have another idea?</strong> button that open the same form.</p>
+    <h3>Reach the creator</h3><p>Built by <a data-creator href="#">Priyanshu</a> on Instagram.</p></aside>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="a-h">
+  <h2 id="a-h">An independent student project</h2>
+  <p>NST Sidekick is built by a student for students. The goal is a small toolkit of practical fixes for the everyday annoyances of using educational websites, added one useful tool at a time.</p>
+</section>
+</main>
+<footer>
+  <div class="brand"><img src="assets/logo.png" alt="" width="28" height="28">NST Sidekick</div>
+  <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#install">Install</a><a href="#support">Support</a></nav>
+  <p>NST Sidekick is an independent, student-built project. It is not affiliated with or endorsed by Newton School of Technology.</p>
+  <p>© <span id="year">2026</span> NST Sidekick. Made by <a data-creator href="#">Priyanshu</a>.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

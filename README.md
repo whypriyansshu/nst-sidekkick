@@ -135,6 +135,14 @@ Overwrite `downloads/NST-Sidekick.zip` (keep the extension folder with `manifest
 
 ---
 
+## Troubleshooting
+
+- **Floating toolbar not appearing:** Confirm the active tab URL starts with `https://my.newtonschool.co/playground/code/`, toggle **Floating controls** on in the popup, and refresh the Playground tab.
+- **Font size does not update:** Reload the extension on `chrome://extensions` and refresh the Playground page so `monaco-bridge.js` re-attaches cleanly.
+- **Load unpacked fails:** Make sure you select the extracted `NST SIDEKICK` folder that directly contains `manifest.json`, not the outer `.zip` or parent directory.
+
+---
+
 ## Contributing
 
 1. Fork this repository and create a branch from `main`.

@@ -4,6 +4,7 @@
   <p>A lightweight, independent student-built Chrome extension designed to improve everyday workflows at Newton School of Technology—starting with editor text-size controls and a draggable floating toolbar on Newton Playground.</p>
   <p>
     <a href="https://nst-sidekkickk.vercel.app/"><strong>Live Website &amp; Interactive Demo</strong></a> ·
+    <a href="https://github.com/whypriyansshu/nst-sidekick-extension"><strong>Extension Source Code</strong></a> ·
     <a href="#installation"><strong>Install Guide</strong></a> ·
     <a href="downloads/NST-Sidekick.zip"><strong>Download ZIP</strong></a>
   </p>
@@ -14,6 +15,9 @@
 ## What NST Sidekick Does
 
 This repository hosts the **static landing page, interactive demo, and ZIP distribution** (`downloads/NST-Sidekick.zip`) for the NST Sidekick Chrome extension (Manifest V3, `v0.1.0`).
+
+- **Website & ZIP Distribution:** This repository (`whypriyansshu/nst-sidekkick`).
+- **Extension Source Code & Releases:** [`whypriyansshu/nst-sidekick-extension`](https://github.com/whypriyansshu/nst-sidekick-extension).
 
 ### Current Functionality
 
